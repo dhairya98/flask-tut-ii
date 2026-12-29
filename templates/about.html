@@ -1,0 +1,15 @@
+{%- extends "base.html" -%}
+{% block head %}
+    <style>
+        h1 {
+            color: blue;
+        }
+        p {
+            font-size: 18px;
+        }
+    </style>
+{%- endblock -%}
+{%- block content -%}
+    <h1>{{ title }}</h1>
+    <p>{{ description }}</p>
+{%- endblock -%}

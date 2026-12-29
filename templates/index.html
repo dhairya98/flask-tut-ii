@@ -1,15 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Flask App</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <h1>Welcome to My Flask App</h1>
-    <p>This is the home page of my Flask application.</p>
-    <p>Name: {{ name }}</p>
-    <p>Age: {{ age }}</p>
-</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+    <h1>Welcome to My Todo App</h1>
+    <div class="todo-list">
+        <h2>Todo List</h2>
+        <ul>
+            {% for todo in todos %}
+                <li>{{ todo.title }} - {{ todo.description }}</li>
+                <form method="POST" action="/delete/{{ todo.id }}" style="display:inline;">
+                    <button type="submit">Delete</button>
+                </form>
+                <form method="GET" action="/update/{{ todo.id }}" style="display:inline;">
+                    <button type="submit">Update</button>
+                </form>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="add-todo">
+        <h2>Add a New Todo</h2>
+        <form method="POST" action="/add_todo">
+            <input type="text" name="title" placeholder="Title" required>
+            <input type="text" name="description" placeholder="Description" required>
+            <button type="submit">Add Todo</button>
+        </form>
+    </div>
+
+    
+{% endblock %}

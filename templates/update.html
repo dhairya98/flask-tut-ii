@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Update Todo</h1>
+    <form method="POST" action="/update/{{ todo.id }}">
+        <input type="text" name="title" value="{{ todo.title }}" required>
+        <input type="text" name="description" value="{{ todo.description }}" required>
+        <button type="submit">Save Changes</button>
+        <a href="/todos">Cancel</a>
+    </form>
+{% endblock %}
